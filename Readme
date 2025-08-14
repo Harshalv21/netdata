@@ -1,0 +1,63 @@
+ Monitor System Resources Using Netdata
+📌 Objective
+Set up Netdata (a free and open-source monitoring tool) to visualize real-time system and application performance metrics. This will help track CPU, memory, disk usage, network activity, and even Docker container stats.
+
+🛠 Tools Used
+Netdata – For real-time monitoring
+Docker – To run Netdata without manual installation
+Web Browser – For accessing the dashboard
+
+
+⚡ Steps to Perform
+1️⃣ Pull and Run Netdata via Docker
+ docker run -d --name=netdata -p 19999:19999 netdata/netdata
+
+Explanation:
+-d → Run in detached mode
+
+--name=netdata → Container name
+
+-p 19999:19999 → Expose Netdata on port 19999
+
+2️⃣ Access the Dashboard
+Open your browser and visit:
+http://localhost:19999
+
+If running on a remote server (e.g., EC2 or VirtualBox VM):
+http://<server-ip>:19999
+
+If it ask you to login do it, Afterwards you can access the Netdata site
+
+3️⃣ Explore Key Metrics
+CPU Usage – See per-core usage and load averages
+
+Memory Usage – Track free, used, and cached memory
+
+Disk I/O – Monitor read/write speed and disk usage
+
+Network Activity – Live upload/download speed per interface
+
+Docker Monitoring – Stats for running containers
+
+
+4️⃣ Explore Alerts & Chart Panels
+Pre-configured health alerts (e.g., high CPU load, low disk space)
+
+Interactive charts with zoom & pan options
+
+
+5️⃣ Check Logs for Insights
+Inside the container:
+docker exec -it netdata bash
+cd /var/log/netdata
+ls -l
+
+6 After all this run this command:
+docker stop netdata
+docker rm netdata
+
+
+Here you’ll find logs related to system monitoring and alerts.
+
+📸 Deliverable
+Screenshot of the dashboard showing live metrics (CPU, memory, and Docker container stats).
